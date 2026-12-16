@@ -16,6 +16,7 @@ import {
 import { fetchTemplatesManifest, groupKeyFor, ManifestTemplate, resolveGroup } from "./utils/manifest";
 import { fuzzyScore, rankedOptionsFn } from "./utils/fuzzy";
 import { addDevDependency } from "./utils/dev-deps";
+import { removeForeignLockfiles } from "./utils/lockfiles";
 import { detectPackageManager } from "@solid-cli/utils/package-manager";
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -283,6 +284,8 @@ export const createSolid = (version: string) =>
 			}
 			// Add .gitignore
 			writeFileSync(join(projectName, ".gitignore"), GIT_IGNORE);
+			const pM = detectPackageManager();
+			removeForeignLockfiles(projectName, pM.name);
 			// Add "Created with Solid CLI" text to bottom of README
 			const readmePath = `${projectName}/README.md`;
 			if (existsSync(readmePath)) {
@@ -295,7 +298,6 @@ export const createSolid = (version: string) =>
 					);
 			}
 			// Next steps..
-			const pM = detectPackageManager();
 			p.note(
 				(projectName === "." ? "" : `cd ${projectName}\n`) +
 					`${pM.name} install
