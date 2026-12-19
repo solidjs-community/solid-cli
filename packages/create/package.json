@@ -1,6 +1,6 @@
 {
 	"name": "@solid-cli/create",
-	"version": "0.12.0",
+	"version": "0.14.0",
 	"description": "Create Solid apps with low configuration",
 	"author": "Thomas Beer",
 	"contributors": [
@@ -40,9 +40,9 @@
 		"access": "public"
 	},
 	"dependencies": {
-		"@clack/prompts": "1.7.0",
+		"@clack/prompts": "1.9.0",
 		"picocolors": "^1.1.1",
-		"@begit/core": "^0.4.0",
+		"@begit/core": "^0.4.1",
 		"citty": "^0.2.2",
 		"sucrase": "^3.35.1",
 		"@solid-cli/utils": "workspace:*"

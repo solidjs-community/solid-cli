@@ -1,5 +1,30 @@
 # create-solid
 
+## 0.14.0
+
+### Minor Changes
+
+- 443b022: SSR flip: use the plugin's `start.nodeServer` entry instead of a baked `server.js`
+
+  - `--ssr` on Solid 2.0 templates that support it (`basic`) now rewrites `solid({ start: true, ... })` to `solid({ start: { nodeServer: true }, ssr: true, ... })`. With `@solidjs/vite-plugin` 3.0+, `start.nodeServer` makes `vite build` emit a production Node entry at `dist/server/node.js` (static assets, cache headers, `PORT`/`HOST`), so the flip no longer writes a hand-written `server.js` into the scaffold. The old `start.node` key is rejected by the plugin (solidjs/solid#5054).
+  - The `start` script becomes `node --env-file-if-exists=.env dist/server/node.js`.
+  - Removed the embedded `SERVER_JS` copy of `solid-v2/fullstack/server.js` and the `scripts/gen-ssr-flip-server.mjs` generator that kept it in sync; the templates repo deleted that file when it adopted the Node server option (solidjs/templates#304).
+
+### Patch Changes
+
+- 82b0b5a: Remove the template's `pnpm-lock.yaml` and `pnpm-workspace.yaml` when the project is scaffolded with npm, yarn, bun or deno, so the new project doesn't carry a second package manager's lockfile.
+
+## 0.13.0
+
+### Minor Changes
+
+- df3ca7f: Solid 2.0 is stable: the project picker now labels it "Solid 2.0" instead of "Solid 2.0 (RC)" and preselects it instead of SolidStart (Solid 1.x).
+- 443b022: SSR flip: use the plugin's `start.node` entry instead of a baked `server.js`
+
+  - `--ssr` on Solid 2.0 templates that support it (`basic`) now rewrites `solid({ start: true, ... })` to `solid({ start: { node: true }, ssr: true, ... })`. With `@solidjs/vite-plugin` 3.0.0-next.44+, `start.node` makes `vite build` emit a production Node entry at `dist/server/node.js` (static assets, cache headers, `PORT`/`HOST`), so the flip no longer writes a hand-written `server.js` into the scaffold.
+  - The `start` script becomes `node --env-file-if-exists=.env dist/server/node.js`.
+  - Removed the embedded `SERVER_JS` copy of `solid-v2/fullstack/server.js` and the `scripts/gen-ssr-flip-server.mjs` generator that kept it in sync; the templates repo deleted that file when it adopted `start.node` (solidjs/templates#304).
+
 ## 0.12.0
 
 ### Minor Changes
